@@ -8,7 +8,18 @@ Cada pessoa física tem CPF e título de eleitor. Cada pessoa jurídica tem CNPJ
 
 Com Node.js 22, execute `npm install`, depois `npm start`. Abra [a API local](http://localhost:3001/api). Sem variáveis de produção, o projeto usa um arquivo local ignorado pelo Git e cria exemplos na primeira execução. Para verificar as regras execute `npm test`.
 
-## Publicação de demonstração
+## Publicar a demonstração completa em um só serviço
+
+[Abrir a configuração de publicação no Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Frafaeldcb%2Fcadastro-pessoas-backend)
+
+O arquivo `render.yaml` configura um serviço web no plano Free. Confira o plano no painel antes de confirmar. O script de compilação baixa a [versão do front-end usada nesta entrega](https://github.com/rafaeldcb/cadastro-pessoas-frontend/tree/cbea09d6aa8b7c8c367a7791bac541f6a74fceba), instala os pacotes, executa os testes e gera o site. A API e o site compartilham o domínio, sem configuração manual de CORS.
+
+- **Site** — abra a URL pública fornecida pelo Render.
+- **API** — acrescente `/api` a essa URL. Para conferir os dados, abra `/api/resumo`.
+
+Os dados de demonstração voltam aos exemplos originais quando o servidor reinicia. O deploy automático está desativado. Para trocar a versão do front-end, atualize a revisão em `scripts/build-site.js` e faça uma nova publicação.
+
+## Alternativa com a interface na Vercel e a API no Render
 
 1. No [Render](https://dashboard.render.com/), selecione **New** e **Web Service**. Escolha o repositório do back-end. Use Node, branch `main`, raiz padrão, build `npm install`, início `npm start` e verificação em `/api/health`.
 2. Defina `NODE_ENV=production` e `MODO_DEMO=true`. O serviço escuta a porta indicada pelo provedor. A rota `/api/resumo` permite conferir as contagens iniciais.

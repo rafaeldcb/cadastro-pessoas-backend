@@ -1,4 +1,5 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { createApi } from './api.js';
 
 export function createApp(service, { origins = [], demo = false } = {}) {
@@ -20,6 +21,8 @@ export function createApp(service, { origins = [], demo = false } = {}) {
     next();
   });
   app.use(express.json({ limit: '64kb' }));
+  // Somente os arquivos compilados pelo Vite ficam disponíveis ao navegador.
+  app.use(express.static(fileURLToPath(new URL('../public/', import.meta.url))));
   app.get(['/', '/api'], (_req, res) => res.json({
     projeto: 'Cadastro de Pessoas',
     status: 'ok',

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cadastro-pessoas-pc3
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm install && npm test && npm run build:site && npm run check:site
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MODO_DEMO
+        value: "true"
